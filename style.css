@@ -1,0 +1,92 @@
+/* Smooth Accordion Transitions */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+}
+
+.faq-answer.open {
+    max-height: 500px;
+    transition: max-height 0.35s ease-in-out;
+}
+
+/* Pulse Animation for Floating CTA */
+@keyframes gentlePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+.animate-gentle-pulse {
+    animation: gentlePulse 3s infinite ease-in-out;
+}
+
+/* Fade In for Calculator */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-gentle-pulse,
+    .animate-fadeIn {
+        animation: none;
+    }
+}
+
+/* Calculator Inputs & Range Slider */
+.calc-input {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #F8FAFD;
+}
+.calc-input:hover {
+    background-color: #FFFFFF;
+    border-color: #94A3B8;
+}
+.calc-input:focus {
+    background-color: #FFFFFF;
+    border-color: #0052FF;
+    box-shadow: 0 0 0 4px rgba(0, 82, 255, 0.12);
+    outline: none;
+}
+
+input[type=range].calc-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+input[type=range].calc-range::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 999px;
+    background: #D8E2EE;
+}
+input[type=range].calc-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -6px;
+    background-color: #0A1E3F;
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    border: 3px solid #60A5FA;
+    box-shadow: 0 3px 8px rgba(10, 30, 63, 0.3);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+input[type=range].calc-range::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    background-color: #0052FF;
+}
